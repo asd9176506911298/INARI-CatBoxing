@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>CatBoxing</AssemblyName>
+    <RootNamespace>CatBoxing</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    
+    <!-- Do not copy referenced game assemblies into the output folder -->
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+
+    <!-- Game and BepInEx paths -->
+    <GameManagedDir>E:\Steam\steamapps\common\INARI Playtest\Inari_Data\Managed</GameManagedDir>
+    <BepInExCoreDir>E:\Steam\steamapps\common\INARI Playtest\BepInEx\core</BepInExCoreDir>
+    <BepInExPluginsDir>E:\Steam\steamapps\common\INARI Playtest\BepInEx\plugins</BepInExPluginsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- BepInEx core assemblies -->
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCoreDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCoreDir)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Game assemblies and Input System -->
+    <Reference Include="Inari.Runtime">
+      <HintPath>$(GameManagedDir)\Inari.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.InputSystem">
+      <HintPath>$(GameManagedDir)\Unity.InputSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Unity engine modules -->
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.Physics2DModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Automatically copy the built plugin DLL to BepInEx/plugins after every build -->
+  <Target Name="CopyToBepInExPlugins" AfterTargets="Build">
+    <Message Text="Copying $(TargetFileName) to BepInEx plugins folder..." Importance="high" />
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFolder="$(BepInExPluginsDir)"
+          SkipUnchangedFiles="true"
+          OverwriteReadOnlyFiles="true" />
+  </Target>
+
+</Project>
